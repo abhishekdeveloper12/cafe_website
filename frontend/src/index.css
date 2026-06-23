@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream-50 text-espresso-900 font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+  
+  .dark body {
+    @apply bg-espresso-950 text-cream-50;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+  
+  .dark .glass {
+    @apply bg-espresso-900/80 border-espresso-800/20;
+  }
+  
+  .gradient-gold {
+    @apply bg-gradient-to-r from-gold-400 via-gold-500 to-caramel-400;
+  }
+  
+  .gradient-espresso {
+    @apply bg-gradient-to-br from-espresso-800 via-espresso-900 to-espresso-950;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-espresso-700 via-espresso-600 to-caramel-600 bg-clip-text text-transparent;
+  }
+  
+  .dark .text-gradient {
+    @apply bg-gradient-to-r from-gold-400 via-cream-300 to-caramel-300 bg-clip-text text-transparent;
+  }
+  
+  .shadow-premium {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .dark .shadow-premium {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 1000px 100%;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream-100;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-espresso-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-espresso-300 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-espresso-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-espresso-500;
+}
+
+/* Loading skeleton animation */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  animation: skeleton-loading 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    #ebe0d5 4%,
+    #dec1b5 25%,
+    #ebe0d5 36%
+  );
+  background-size: 1000px 100%;
+}
+
+.dark .skeleton {
+  background: linear-gradient(
+    to right,
+    #3d3530 4%,
+    #5c4e45 25%,
+    #3d3530 36%
+  );
+}

@@ -1,0 +1,105 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        espresso: {
+          50: '#f5f0eb',
+          100: '#ebe0d5',
+          200: '#dec1b5',
+          300: '#d1a295',
+          400: '#c48375',
+          500: '#b76455',
+          600: '#a04a3c',
+          700: '#893023',
+          800: '#72160a',
+          900: '#5b0b00',
+          950: '#2d0500',
+        },
+        cream: {
+          50: '#fdfbf7',
+          100: '#faf7f0',
+          200: '#f5efe0',
+          300: '#efe7d1',
+          400: '#e9dfc2',
+          500: '#e3d7b3',
+          600: '#d4c49a',
+          700: '#b5b180',
+          800: '#969e66',
+          900: '#778b4c',
+          950: '#4d462f',
+        },
+        caramel: {
+          50: '#fdf8f3',
+          100: '#fbeee4',
+          200: '#f7dec9',
+          300: '#f3ceae',
+          400: '#efbe93',
+          500: '#ebae78',
+          600: '#e0945d',
+          700: '#c57a42',
+          800: '#9a6027',
+          900: '#6f460c',
+          950: '#3a2406',
+        },
+        gold: {
+          50: '#fdfcf4',
+          100: '#fcf9e8',
+          200: '#f9f2d1',
+          300: '#f6ebba',
+          400: '#f3e4a3',
+          500: '#f0dd8c',
+          600: '#edc76b',
+          700: '#e0b04a',
+          800: '#c39929',
+          900: '#a68208',
+          950: '#564404',
+        },
+      },
+      fontFamily: {
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.6s ease-out',
+        'slide-up': 'slideUp 0.6s ease-out',
+        'slide-down': 'slideDown 0.6s ease-out',
+        'scale-in': 'scaleIn 0.4s ease-out',
+        'float': 'float 3s ease-in-out infinite',
+        'shimmer': 'shimmer 2s linear infinite',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        slideDown: {
+          '0%': { transform: 'translateY(-20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        scaleIn: {
+          '0%': { transform: 'scale(0.95)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-1000px 0' },
+          '100%': { backgroundPosition: '1000px 0' },
+        },
+      },
+    },
+  },
+  plugins: [],
+}
