@@ -8,7 +8,7 @@ import Rating from '@/components/ui/Rating'
 import Badge from '@/components/ui/Badge'
 import { useCart } from '@/contexts/CartContext'
 import { formatPrice } from '@/lib/utils'
-import axios from 'axios'
+import api from '@/lib/api'
 
 const Menu = () => {
   const [menuItems, setMenuItems] = useState([])
@@ -37,7 +37,7 @@ const Menu = () => {
 
   const fetchMenuItems = async () => {
     try {
-      const response = await axios.get('/api/menu')
+      const response = await api.get('/api/menu')
       setMenuItems(response.data)
       setLoading(false)
     } catch (error) {

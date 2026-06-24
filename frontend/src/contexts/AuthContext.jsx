@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import axios from 'axios'
+import api from '@/lib/api'
 
 const AuthContext = createContext()
 
@@ -20,13 +20,11 @@ export const AuthProvider = ({ children }) => {
     const fetchUser = async () => {
       if (token) {
         try {
-          axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
-          const response = await axios.get('/api/auth/me')
+          const response = await api.get('/api/auth/me')
           setUser(response.data)
         } catch (error) {
           localStorage.removeItem('token')
           setToken(null)
-          delete axios.defaults.headers.common['Authorization']
         }
       }
       setLoading(false)
@@ -36,25 +34,23 @@ export const AuthProvider = ({ children }) => {
   }, [token])
 
   const login = async (email, password) => {
-    const response = await axios.post('/api/auth/login', { email, password })
+    const response = await api.post('/api/auth/login', { email, password })
     const { token: newToken, user: userData } = response.data
     
     localStorage.setItem('token', newToken)
     setToken(newToken)
     setUser(userData)
-    axios.defaults.headers.common['Authorization'] = `Bearer ${newToken}`
     
     return userData
   }
 
   const register = async (name, email, password, phone) => {
-    const response = await axios.post('/api/auth/register', { name, email, password, phone })
+    const response = await api.post('/api/auth/register', { name, email, password, phone })
     const { token: newToken, user: userData } = response.data
     
     localStorage.setItem('token', newToken)
     setToken(newToken)
     setUser(userData)
-    axios.defaults.headers.common['Authorization'] = `Bearer ${newToken}`
     
     return userData
   }
@@ -63,11 +59,10 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token')
     setToken(null)
     setUser(null)
-    delete axios.defaults.headers.common['Authorization']
   }
 
   const updateProfile = async (profileData) => {
-    const response = await axios.put('/api/auth/profile', profileData)
+    const response = await api.put('/api/auth/profile', profileData)
     setUser(response.data)
     return response.data
   }

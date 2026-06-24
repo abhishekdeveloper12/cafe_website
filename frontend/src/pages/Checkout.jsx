@@ -10,7 +10,7 @@ import Textarea from '@/components/ui/Textarea'
 import { useCart } from '@/contexts/CartContext'
 import { useAuth } from '@/contexts/AuthContext'
 import { formatPrice } from '@/lib/utils'
-import axios from 'axios'
+import api from '@/lib/api'
 import toast from 'react-hot-toast'
 
 const Checkout = () => {
@@ -55,7 +55,7 @@ const Checkout = () => {
         specialInstructions: orderData.specialInstructions,
       }
 
-      const response = await axios.post('/api/orders', orderPayload)
+      const response = await api.post('/api/orders', orderPayload)
       
       // Simulate payment
       await new Promise(resolve => setTimeout(resolve, 2000))

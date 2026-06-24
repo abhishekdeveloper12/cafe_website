@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
 import { useAuth } from '@/contexts/AuthContext'
-import axios from 'axios'
+import api from '@/lib/api'
 import toast from 'react-hot-toast'
 
 const EventDetail = () => {
@@ -29,7 +29,7 @@ const EventDetail = () => {
 
   const fetchEvent = async () => {
     try {
-      const response = await axios.get(`/api/events/${id}`)
+      const response = await api.get(`/api/events/${id}`)
       setEvent(response.data)
       setLoading(false)
     } catch (error) {
@@ -48,7 +48,7 @@ const EventDetail = () => {
 
     setBookingLoading(true)
     try {
-      await axios.post(`/api/events/${id}/book`, {
+      await api.post(`/api/events/${id}/book`, {
         ...formData,
         tickets: parseInt(formData.tickets),
       })

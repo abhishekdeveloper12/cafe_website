@@ -7,7 +7,7 @@ import Input from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
 import Textarea from '@/components/ui/Textarea'
 import { useAuth } from '@/contexts/AuthContext'
-import axios from 'axios'
+import api from '@/lib/api'
 import toast from 'react-hot-toast'
 
 const Reservation = () => {
@@ -45,7 +45,7 @@ const Reservation = () => {
 
     setLoading(true)
     try {
-      await axios.post('/api/reservations', formData)
+      await api.post('/api/reservations', formData)
       toast.success('Reservation submitted successfully!')
       setSubmitted(true)
     } catch (error) {

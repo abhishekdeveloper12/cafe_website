@@ -5,7 +5,7 @@ import { User, ShoppingBag, Calendar, Heart, MapPin, Settings, LogOut, Package }
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
 import { useAuth } from '@/contexts/AuthContext'
-import axios from 'axios'
+import api from '@/lib/api'
 
 const Dashboard = () => {
   const { user, logout } = useAuth()
@@ -22,10 +22,10 @@ const Dashboard = () => {
     setLoading(true)
     try {
       if (activeTab === 'orders') {
-        const response = await axios.get('/api/orders/my-orders')
+        const response = await api.get('/api/orders/my-orders')
         setOrders(response.data)
       } else if (activeTab === 'reservations') {
-        const response = await axios.get('/api/reservations/my-reservations')
+        const response = await api.get('/api/reservations/my-reservations')
         setReservations(response.data)
       }
     } catch (error) {

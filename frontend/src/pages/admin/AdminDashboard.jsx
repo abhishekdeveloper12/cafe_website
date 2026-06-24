@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import Card from '@/components/ui/Card'
 import { useAuth } from '@/contexts/AuthContext'
-import axios from 'axios'
+import api from '@/lib/api'
 
 const AdminDashboard = () => {
   const { user, logout } = useAuth()
@@ -27,7 +27,7 @@ const AdminDashboard = () => {
 
   const fetchStats = async () => {
     try {
-      const response = await axios.get('/api/admin/stats')
+      const response = await api.get('/api/admin/stats')
       setStats(response.data)
       setLoading(false)
     } catch (error) {

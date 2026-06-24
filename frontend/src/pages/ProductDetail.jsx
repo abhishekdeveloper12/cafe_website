@@ -8,7 +8,7 @@ import Rating from '@/components/ui/Rating'
 import Badge from '@/components/ui/Badge'
 import { useCart } from '@/contexts/CartContext'
 import { formatPrice } from '@/lib/utils'
-import axios from 'axios'
+import api from '@/lib/api'
 
 const ProductDetail = () => {
   const { id } = useParams()
@@ -25,12 +25,12 @@ const ProductDetail = () => {
 
   const fetchProduct = async () => {
     try {
-      const response = await axios.get(`/api/menu/${id}`)
+      const response = await api.get(`/api/menu/${id}`)
       setProduct(response.data)
       setSelectedImage(0)
       
       // Fetch related products
-      const relatedResponse = await axios.get(`/api/menu?category=${response.data.category}`)
+      const relatedResponse = await api.get(`/api/menu?category=${response.data.category}`)
       setRelatedProducts(relatedResponse.data.filter(p => p._id !== id).slice(0, 4))
       
       setLoading(false)

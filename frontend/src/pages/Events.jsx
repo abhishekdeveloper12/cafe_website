@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
-import axios from 'axios'
+import api from '@/lib/api'
 
 const Events = () => {
   const [events, setEvents] = useState([])
@@ -26,7 +26,7 @@ const Events = () => {
 
   const fetchEvents = async () => {
     try {
-      const response = await axios.get('/api/events')
+      const response = await api.get('/api/events')
       setEvents(response.data)
       setLoading(false)
     } catch (error) {
